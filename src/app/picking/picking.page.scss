@@ -1,0 +1,135 @@
+/* Estilos gerais */
+ion-content {
+  --background: #f5f5f5;
+}
+
+.header-title {
+  font-size: 1rem;
+  text-align: center;
+}
+
+/* Filtros - Novo layout */
+.filters {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding: 10px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.date-input input {
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.unidade-filter select {
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background: white;
+}
+
+/* Tabelas de Resumo - Layout original com visual novo */
+.resumo-tables {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.resumo-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  font-size: 0.8rem;
+}
+
+.resumo-table th, .resumo-table td {
+  padding: 8px;
+  text-align: center;
+  border: 1px solid #ddd;
+}
+
+.resumo-table th {
+  background-color: #f0f0f0;
+}
+
+/* Tabelas Principais - Novo layout */
+.tabelas-principais {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.tabela-principal {
+  background: white;
+  border-radius: 8px;
+  padding: 10px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.tabela-principal h3 {
+  margin: 0 0 10px 0;
+  font-size: 0.9rem;
+  color: #333;
+  text-align: center;
+}
+
+.tabela-principal table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+
+.tabela-principal th, .tabela-principal td {
+  padding: 6px;
+  border: 1px solid #ddd;
+  text-align: center;
+}
+
+.tabela-principal th {
+  background-color: #f0f0f0;
+}
+
+/* Estilos específicos para linhas (mantidos do original) */
+.row-vendas {
+  background-color: #e6f7ff;
+}
+
+.row-mro {
+  background-color: #fff7e6;
+}
+
+.row-os {
+  background-color: #f6ffed;
+}
+
+.row-total {
+  background-color: #f0f0f0;
+  font-weight: bold;
+}
+
+.row-resultado {
+  background-color: #f9f9f9;
+  font-style: italic;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .resumo-tables {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .tabela-principal {
+    overflow-x: auto;
+  }
+  
+  .tabela-principal table {
+    min-width: 600px;
+  }
+}

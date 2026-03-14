@@ -1,0 +1,50 @@
+ion-content {
+    --background: #f0f2f5; /* Fundo claro para contraste */
+    padding: 20px;
+  }
+  
+
+  .form-container {
+    max-width: 600px;
+    margin: auto;
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); /* Sombra mais pronunciada */
+  }
+  
+  .input-item {
+    margin-bottom: 16px;
+    --background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Sombra leve */
+  }
+  
+  ion-label {
+    font-size: 14px;
+    color: #333; /* Cor mais escura para contraste */
+    font-weight: bold;
+  }
+  
+  ion-select,
+  ion-input {
+    font-size: 16px;
+    color: #4a4a4a;
+  }
+  
+  .submit-button {
+    --background: linear-gradient(45deg, #4caf50, #2e7d32); /* Gradiente para efeito moderno */
+    --color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); /* Sombra mais pronunciada */
+    font-weight: bold;
+  }
+  
+  .submit-button:disabled {
+    opacity: 0.6;
+  }
+  
+  .submit-button:hover {
+    --background: linear-gradient(45deg, #66bb6a, #388e3c);
+  }
+  

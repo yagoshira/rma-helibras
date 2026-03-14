@@ -1,0 +1,209 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title style="text-align: center;">Acompanhamento Hora a Hora</ion-title>
+    <ion-buttons slot="start">
+      <ion-button (click)="gotoProcessos()" fill="clear">
+        <ion-icon color="light" name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-buttons slot="end">
+      <ion-spinner *ngIf="isLoading" name="crescent"></ion-spinner>
+      <ion-text class="last-update" color="medium">
+       Atualizado em: {{ lastUpdate | date:'HH:mm' }} 
+      </ion-text>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div *ngIf="reportData" class="report-container">
+    <!-- Container das tabelas de resumo lado a lado -->
+    <div class="resumo-side-by-side">
+      <!-- Card SP -->
+      <ion-card class="resumo-card">
+        <ion-card-header>
+          <ion-card-title style="text-align: center;">Linhas - SP</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <table class="compact-table">
+            <thead>
+              <tr>
+                <th></th>
+                <th>Programado</th>
+                <th>Realizado</th>
+                <th>%</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>VENDAS</td>
+                <td>{{reportData.SAO_PAULO.VENDAS.PROGRAMADO}}</td>
+                <td>{{reportData.SAO_PAULO.VENDAS.REALIZADO}}</td>
+                <td [class.high-percentage]="calculatePercentage(reportData.SAO_PAULO.VENDAS) >= 70"
+                    [class.medium-percentage]="calculatePercentage(reportData.SAO_PAULO.VENDAS) >= 50 && calculatePercentage(reportData.SAO_PAULO.VENDAS) < 90"
+                    [class.low-percentage]="calculatePercentage(reportData.SAO_PAULO.VENDAS) < 30">
+                  {{calculatePercentage(reportData.SAO_PAULO.VENDAS)}}%
+                </td>
+              </tr>
+              <tr>
+                <td>MRO</td>
+                <td>{{reportData.SAO_PAULO.MRO.PROGRAMADO}}</td>
+                <td>{{reportData.SAO_PAULO.MRO.REALIZADO}}</td>
+                <td [class.high-percentage]="calculatePercentage(reportData.SAO_PAULO.MRO) >= 70"
+                    [class.medium-percentage]="calculatePercentage(reportData.SAO_PAULO.MRO) >= 50 && calculatePercentage(reportData.SAO_PAULO.MRO) < 90"
+                    [class.low-percentage]="calculatePercentage(reportData.SAO_PAULO.MRO) < 30">
+                  {{calculatePercentage(reportData.SAO_PAULO.MRO)}}%
+                </td>
+              </tr>
+              <tr class="total-row">
+                <td>Total</td>
+                <td>{{reportData.SAO_PAULO.VENDAS.PROGRAMADO + reportData.SAO_PAULO.MRO.PROGRAMADO}}</td>
+                <td>{{reportData.SAO_PAULO.VENDAS.REALIZADO + reportData.SAO_PAULO.MRO.REALIZADO}}</td>
+                <td [class.high-percentage]="calculateTotalPercentage(reportData.SAO_PAULO) >= 70"
+                    [class.medium-percentage]="calculateTotalPercentage(reportData.SAO_PAULO) >= 50 && calculateTotalPercentage(reportData.SAO_PAULO) < 90"
+                    [class.low-percentage]="calculateTotalPercentage(reportData.SAO_PAULO) < 30">
+                  {{calculateTotalPercentage(reportData.SAO_PAULO)}}%
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Card MG -->
+      <ion-card class="resumo-card">
+        <ion-card-header>
+          <ion-card-title style="text-align: center;">Linhas - MG</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <table class="compact-table">
+            <thead>
+              <tr>
+                <th></th>
+                <th>Programado</th>
+                <th>Realizado</th>
+                <th>%</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>VENDAS</td>
+                <td>{{reportData.ITAJUBA.VENDAS.PROGRAMADO}}</td>
+                <td>{{reportData.ITAJUBA.VENDAS.REALIZADO}}</td>
+                <td [class.high-percentage]="calculatePercentage(reportData.ITAJUBA.VENDAS) >= 90"
+                    [class.medium-percentage]="calculatePercentage(reportData.ITAJUBA.VENDAS) >= 50 && calculatePercentage(reportData.ITAJUBA.VENDAS) < 90"
+                    [class.low-percentage]="calculatePercentage(reportData.ITAJUBA.VENDAS) < 50">
+                  {{calculatePercentage(reportData.ITAJUBA.VENDAS)}}%
+                </td>
+              </tr>
+              <tr>
+                <td>MRO</td>
+                <td>{{reportData.ITAJUBA.MRO.PROGRAMADO}}</td>
+                <td>{{reportData.ITAJUBA.MRO.REALIZADO}}</td>
+                <td [class.high-percentage]="calculatePercentage(reportData.ITAJUBA.MRO) >= 90"
+                    [class.medium-percentage]="calculatePercentage(reportData.ITAJUBA.MRO) >= 50 && calculatePercentage(reportData.ITAJUBA.MRO) < 90"
+                    [class.low-percentage]="calculatePercentage(reportData.ITAJUBA.MRO) < 50">
+                  {{calculatePercentage(reportData.ITAJUBA.MRO)}}%
+                </td>
+              </tr>
+              <tr class="total-row">
+                <td>Total</td>
+                <td>{{reportData.ITAJUBA.VENDAS.PROGRAMADO + reportData.ITAJUBA.MRO.PROGRAMADO}}</td>
+                <td>{{reportData.ITAJUBA.VENDAS.REALIZADO + reportData.ITAJUBA.MRO.REALIZADO}}</td>
+                <td [class.high-percentage]="calculateTotalPercentage(reportData.ITAJUBA) >= 90"
+                    [class.medium-percentage]="calculateTotalPercentage(reportData.ITAJUBA) >= 50 && calculateTotalPercentage(reportData.ITAJUBA) < 90"
+                    [class.low-percentage]="calculateTotalPercentage(reportData.ITAJUBA) < 50">
+                  {{calculateTotalPercentage(reportData.ITAJUBA)}}%
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Detalhes VENDAS -->
+    <ion-card class="full-width-card">
+      <ion-card-header>
+        <ion-card-title>Processos em VENDAS</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="table-responsive">
+          <table class="details-table">
+            <thead>
+              <tr>
+                <th>Local</th>
+                <th>Remessa</th>
+                <th>Status</th>
+                <th>Cliente</th>
+                <th>Prioridade</th>
+                <th>Tipo</th>
+                <th>Data Picking</th>
+                <th>Nota Fiscal</th>
+                <th>Observação</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of reportData.details.VENDAS" [style.background-color]="item.statusColor">
+                <td>{{item.local}}</td>
+                <td>{{item.remessa}}</td>
+                <td>{{item.status}}</td>
+                <td>{{item.cliente}}</td>
+                <td>{{item.prioridade}}</td>
+                <td>{{item.tipo}}</td>
+                <td>{{item.data_picking}}</td>
+                <td>{{item.nota_fiscal}}</td>
+                <td>{{item.observacao}}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Detalhes MRO -->
+    <ion-card class="full-width-card">
+      <ion-card-header>
+        <ion-card-title>Processos em MRO</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="table-responsive">
+          <table class="details-table">
+            <thead>
+              <tr>
+                <th>Local</th>
+                <th>Remessa</th>
+                <th>Status</th>
+                <th>Cliente</th>
+                <th>Prioridade</th>
+                <th>Tipo</th>
+                <th>Data Picking</th>
+                <th>Nota Fiscal</th>
+                <th>Observação</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of reportData.details.MRO" [style.background-color]="item.statusColor">
+                <td>{{item.local}}</td>
+                <td>{{item.remessa}}</td>
+                <td>{{item.status}}</td>
+                <td>{{item.cliente}}</td>
+                <td>{{item.prioridade}}</td>
+                <td>{{item.tipo}}</td>
+                <td>{{item.data_picking}}</td>
+                <td>{{item.nota_fiscal}}</td>
+                <td>{{item.observacao}}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <ion-spinner *ngIf="!reportData" name="crescent"></ion-spinner>
+</ion-content>

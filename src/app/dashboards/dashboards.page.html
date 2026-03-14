@@ -1,0 +1,67 @@
+<ion-menu contentId="main-content">
+  <ion-header>
+    <ion-toolbar color="primary">
+      <ion-title>Menu</ion-title>
+    </ion-toolbar>
+  </ion-header>
+  <ion-content>
+    <ion-list>
+      <ion-item button (click)="gotoProcessos()">
+        <ion-icon name="arrow-back-outline" slot="start"></ion-icon>
+        <ion-label>Voltar</ion-label>
+      </ion-item>
+      <ion-item button (click)="gotoHH()">
+        <ion-icon name="stats-chart" slot="start"></ion-icon>
+        <ion-label>Acompanhamento HH</ion-label>
+      </ion-item>
+    </ion-list>
+  </ion-content>
+</ion-menu>
+
+<ion-header [translucent]="true" id="main-content">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button color="light"></ion-menu-button>
+    </ion-buttons>
+    <ion-title style="text-align: center;">Dashboards - {{this.user.nome}}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="logout()" fill="clear">
+        <ion-icon color="light" name="power-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <ion-segment [(ngModel)]="selectedDashboard">
+    <ion-segment-button value="dashboard1">Consulta Programação</ion-segment-button>
+    <ion-segment-button value="dashboard2">Processamentos por Dia</ion-segment-button>
+    <ion-segment-button value="dashboard3">Processamentos por Mês</ion-segment-button>
+  </ion-segment>
+
+  <div *ngIf="selectedDashboard === 'dashboard1'">
+    <iframe
+      src="https://cevalogsv.com:8443/public/dashboard/3db282ad-743a-48bf-a3ca-db728cfb75fb"
+      frameborder="0"
+      allowtransparency
+    ></iframe>
+  </div>
+
+  <div *ngIf="selectedDashboard === 'dashboard2'">
+    <iframe
+    src="https://cevalogsv.com:8443/public/dashboard/fa9170dd-8567-40ac-be5e-6ef43675d714"
+    frameborder="0"
+    allowtransparency
+></iframe>
+  </div>
+
+  <div *ngIf="selectedDashboard === 'dashboard3'">
+    <iframe
+    src="https://cevalogsv.com:8443/public/dashboard/fbe7309b-7b1e-4758-8134-7e8e50fc6cf2"
+    frameborder="0"
+    allowtransparency
+></iframe>
+  </div>
+
+</ion-content>

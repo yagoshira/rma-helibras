@@ -1,0 +1,126 @@
+/* Animação de subida suave */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Centraliza o conteúdo verticalmente e horizontalmente */
+#container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+}
+
+/* Estilo para o título */
+#container strong {
+  font-size: 20px;
+  line-height: 26px;
+}
+
+/* Parágrafo centralizado */
+#container p {
+  font-size: 16px;
+  line-height: 22px;
+  color: #8c8c8c;
+  margin: 0;
+}
+
+/* Estilo para links */
+#container a {
+  text-decoration: none;
+}
+
+/* Login Container com flexbox e animação */
+#login-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 20px;
+  opacity: 0;
+  animation: fadeUp 1s forwards;
+  width: 100%;
+  margin-top: 60px;
+}
+
+/* Logo centralizado com animação */
+#logo-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 8%;
+}
+
+#logo {
+  width: auto;
+  height: 100px;
+  animation: fadeUp 1s forwards;
+}
+
+/* Subtítulo alinhado à direita */
+#sub-title {
+  text-align: right;
+}
+
+/* Link de recuperação de senha */
+#recovery-pwd {
+  text-align: right;
+  width: 80%;
+  margin-bottom: 15px;
+  color: #1A1A27;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* Estilo para os ion-item */
+ion-item {
+  width: 80%;
+  max-width: 400px;
+  margin-bottom: 15px;
+  color: #1A1A27;
+  opacity: 0;
+  animation: fadeUp 1s forwards;
+  animation-delay: 0.5s;
+}
+
+/* Botão de login */
+#login-button {
+  width: 80%;
+  max-width: 400px;
+  margin-top: 20px;
+  opacity: 0;
+  animation: fadeUp 1s forwards;
+  animation-delay: 1s;
+}
+
+/* Rodapé com logos */
+.footer-row {
+  justify-content: center;
+}
+
+.footer-row ion-img {
+  width: 100px;
+  height: 50px;
+  padding-right: 3px;
+}
+
+/* Rodapé com fade-up */
+.footer-img {
+  justify-content: center;
+  opacity: 0;
+  animation: fadeUp 1s forwards;
+  animation-delay: 1.5s;
+}

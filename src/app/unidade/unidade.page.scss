@@ -1,0 +1,126 @@
+// ion-content {
+//     --ion-background-color: #e1eaf9 !important;
+//     margin: auto;
+//     // --background: url(../../assets/img/transparente.png) 0 0/100% 100% no-repeat;
+//   }
+
+
+
+//   ion-title {
+//     text-align: center;
+//   }
+
+//   ion-card {
+//     text-align: center;
+//     background-color: #E1EAF9;
+//     width: 80% !important;
+//     display: flex;
+//     align-items: center;
+//     justify-content: center;
+//     height: 50px;
+//   }
+
+//   ion-item {
+//     color: #021d49;
+//     --border-color: #737579;
+//     --highlight-color-focused: #1248a0;
+//     --padding-start: 0;
+//     --inner-padding-end: 0;
+//     font-size: 18px;
+
+//     ion-select {
+//       color: #021d49;
+//       width: 100%;
+//     }
+
+//     ion-icon {
+//       color: #021d49;
+//       padding-right: 6px;
+//       font-size: 20px;
+//     }
+//   }
+
+//   .welcome-card {
+//     ion-card {
+//       box-shadow: none !important;
+//       text-align: center;
+//       background-color: transparent;
+//     }
+
+//     ion-card-subtitle {
+//       padding-top: 15px;
+//       font-size: 16px;
+//       color:whitesmoke;
+//       text-align: center;
+//       font-weight: 200;
+//     }
+
+//     ion-card-title {
+//       margin-top: 20px;
+//       font-size: 26px;
+//       color: white;
+//       text-align: center;
+//       font-weight: 500;
+//     }
+//   }
+
+//   .wrapform {
+//     margin-top: 15px;
+//   }
+
+//   .sign-btn-wrap {
+//     text-align: center;
+//     padding-top: 20px;
+//     .sign-btn {
+//       color: #faf6fa;
+//     }
+//   }
+
+ion-title {
+  text-align: center;
+}
+
+
+ion-card-header.ios {
+  display: flex;
+  flex-flow: column-reverse;
+  text-align: center;
+
+}
+
+ion-row {
+  justify-content: center;
+  margin-top: 3px;
+}
+
+.card {
+  cursor: pointer;
+}
+
+ion-card {
+  height: 110px;
+  width: 300px;
+  background-color: transparent;
+  box-shadow: none;
+  text-align: left;
+  border: 1px solid;
+  border-radius: 8px;
+  color: #1248a0;
+  margin: 5px;
+  transition: box-shadow 0.3s ease-in-out;
+}
+
+.card:hover ion-card {
+  box-shadow: 0 4px 8px rgba(102, 149, 238, 0.932);
+}
+
+ion-card-title,
+ion-card-subtitle {
+  text-align: center;
+  font-size: 20px;
+}
+
+ion-card-content {
+  text-align: center;
+  font-size: 30px;
+}

@@ -1,0 +1,120 @@
+/* Layout principal */
+.report-container {
+  padding: 16px;
+}
+
+/* Tabelas de resumo lado a lado */
+.resumo-side-by-side {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+  
+  @media (max-width: 768px) {
+    flex-direction: column;
+  }
+}
+
+.resumo-card {
+  flex: 1;
+  min-width: 0;
+  
+  ion-card-header {
+    padding: 10px 16px;
+    
+    ion-card-title {
+      font-size: 16px;
+    }
+  }
+  
+  ion-card-content {
+    padding: 10px;
+  }
+}
+
+/* Tabelas compactas */
+.compact-table {
+  width: 100%;
+  font-size: 11px;
+  border-collapse: collapse;
+  
+  th, td {
+    padding: 4px 3px;
+    white-space: nowrap;
+    border: 1px solid #e0e0e0;
+  }
+  
+  th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+  }
+  
+  .total-row {
+    font-weight: bold;
+    background-color: #f1f1f1;
+  }
+}
+
+/* Cores para porcentagens */
+.high-percentage {
+  color: #28a745;
+}
+
+.medium-percentage {
+  color: #ffc107;
+}
+
+.low-percentage {
+  color: #dc3545;
+}
+
+/* Tabelas de detalhes */
+.full-width-card {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.details-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  
+  th, td {
+    padding: 6px;
+    text-align: left;
+    border: 1px solid #ddd;
+    white-space: nowrap;
+  }
+  
+  th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+    position: sticky;
+    top: 0;
+  }
+}
+
+.table-responsive {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+/* Elementos de UI */
+.last-update {
+  font-size: 0.8rem;
+  margin-right: 10px;
+}
+
+ion-spinner {
+  width: 20px;
+  height: 20px;
+}
+
+/* Adicione isso ao seu CSS */
+ion-content {
+  --background: #ffffff; /* Garante fundo branco */
+  color: #333333; /* Cor de texto mais escura */
+}
+
+.compact-table, .details-table {
+  color: #333333; /* Texto mais escuro nas tabelas */
+}
