@@ -1,0 +1,26 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title style="text-align: center;">RMA</ion-title>
+    <ion-button (click)="logout()" fill="clear" slot="end">
+      <ion-icon color="light" name="power-outline" title="Sair"></ion-icon>
+    </ion-button>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-grid>
+    <ion-row>
+      <ion-col size="12" size-md="6" size-lg="4" *ngFor="let x of sites">
+        <ion-card class="card" (click)="goToModulo(x.id)">
+          <ion-card-header>
+            <ion-card-title>{{ x.modulo }}</ion-card-title>
+            <ion-card-subtitle>{{ x.nome }}</ion-card-subtitle>
+          </ion-card-header>
+          <ion-card-content>
+            <p>Clique para acessar</p>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

@@ -1,0 +1,152 @@
+  <ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button (click)="gotoHome()" fill="clear">
+        <ion-icon color="light" name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title class="header-title">RMA - {{this.user.nome}}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="logout()" fill="clear">
+        <ion-icon color="light" name="power-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-item>
+    <ion-label position="floating">Selecione a Unidade:</ion-label>
+    <ion-select [(ngModel)]="selectedUnidade" (ionChange)="onUnidadeChange($event)">
+      <ion-select-option value="TODOS">Todos os Processos</ion-select-option>
+      <ion-select-option value="ITAJUBA">Itajuba</ion-select-option>
+      <ion-select-option value="SAO PAULO">São Paulo</ion-select-option>
+    </ion-select>
+  </ion-item>
+<ion-item lines="none" class="search-bar">
+  <ion-icon name="search-outline" slot="start" class="search-icon"></ion-icon>
+  
+  <ion-input 
+    placeholder="Procurar..."
+    (ionInput)="filterList($event)"
+    class="search-input">
+  </ion-input>
+
+  <ion-spinner slot="end" *ngIf="loadingSearch"></ion-spinner>
+</ion-item>
+
+    <ion-segment [(ngModel)]="segment" (ionChange)="filterProcessesBySegment($event)" (ionChange)="segmentChanged($event)">
+      <ion-segment-button value="em andamento">
+        <ion-label>Em Andamento</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="concluidos">
+        <ion-label>Concluidos</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+
+
+  <div *ngIf="isLoading" class="loading-container">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p class="loading-message">Carregando...</p>
+  </div>
+
+  <div>
+    <ion-grid>
+      <ion-row>
+        <ion-col>
+          <div class="table-wrapper">
+            <table #tableToExport>
+              <thead>
+                <tr class="header-row">
+                  <th>
+                    <ion-checkbox (ionChange)="toggleAllSelections()"></ion-checkbox>
+                  </th> 
+                  <th>Unidade</th>
+                  <th>N° RMA</th>
+                  <th>Responsável</th>
+                  <th>Status</th>
+                  <th>ANV</th>
+                  <th>PN SAP</th>
+                  <th>Serial</th>
+                  <th>OV</th>
+                  <th>Lote</th>
+                  <th>Linhas</th>
+                  <th>Cronômetro</th>      
+                  <th *ngIf="segment !== 'concluidos'">Cronômetro Geral</th> 
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody>
+            <tr class="hover-row" 
+                *ngFor="let process of processesList; trackBy: trackByFn"
+                [ngClass]="{'aog-alert': process.status?.toUpperCase() === 'ERRO'}">
+
+
+                  <td>
+                    <ion-checkbox slot="start" [(ngModel)]="process.selected" 
+                      (ionChange)="toggleProcessSelection(process)" 
+                      [disabled]="!['PROGRAMACAO', 'PICKING', 'FATURAMENTO'].includes(process.status)">
+                    </ion-checkbox>
+                  </td>
+                  <td (click)="goToStatus(process)">
+                    {{ process.local === 'SAO PAULO' ? 'SP' :
+                       process.local === 'ITAJUBA' ? 'MG' :
+                       process.local }}
+                  </td>
+                  <td (click)="goToStatus(process)">{{ process.numero_rma }}</td>
+                  <td (click)="goToStatus(process)">{{ process.responsavel }}</td>
+                  <td (click)="goToStatus(process)">{{ process.status }}</td>
+                  <td (click)="goToStatus(process)">{{ process.pn_fab }}</td>
+                  <td (click)="goToStatus(process)">{{ process.pn_sap }}</td>
+                  <td (click)="goToStatus(process)">{{ process.serial }}</td>
+                  <td (click)="goToStatus(process)">{{ process.ov }}</td>
+                  <td (click)="goToStatus(process)">{{ process.lote }}</td>
+                  <td (click)="goToStatus(process)">{{ process.linhas }}</td>
+                  <td (click)="goToStatus(process)">
+                    <div [ngClass]="getColor(process)" class="timer">{{ getFormattedTime(process) }}</div>
+                  </td>
+                  <td *ngIf="segment !== 'concluidos'" (click)="goToStatus(process)">
+                    <div>{{ calculateFullTime(process) }}</div>
+                  </td>
+                  
+                  <td>
+                    <div class="acoes">
+                      <ion-button fill="clear" size="small" title="Editar" (click)="goToEdit(process, process.status)">
+                        <ion-icon name="create-outline"></ion-icon>
+                      </ion-button>
+                      <!-- <ion-button fill="clear" size="small" title="Email" (click)="goToEmail($event, process.numero_rma)">
+                        <ion-icon name="mail"></ion-icon>
+                      </ion-button> -->
+                      <div *ngIf="process.status != 'CONCLUIDO'">
+                      <ion-button fill="clear" color="danger" title="Deletar" size="small" (click)="deleteProcess($event, process.id)">
+                        <ion-icon name="trash-outline"></ion-icon>
+                      </ion-button>
+                    </div>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button>
+      <ion-icon name="chevron-up-circle"></ion-icon>
+    </ion-fab-button>
+    <ion-fab-list side="top">
+      <ion-fab-button (click)="goToprocessos_cad()">
+        <ion-icon name="add"></ion-icon>
+      </ion-fab-button>
+      <ion-fab-button (click)="getEmailAll($event, 0)">
+        <ion-icon name="list"></ion-icon>
+      </ion-fab-button>
+      <ion-fab-button (click)="openImportModal()">
+        <ion-icon name="cloud-upload-sharp"></ion-icon>
+      </ion-fab-button>
+    </ion-fab-list>
+  </ion-fab>  
+</ion-content>

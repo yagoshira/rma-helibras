@@ -1,0 +1,66 @@
+ion-content {
+  --background: #ffffff; /* Fundo claro */
+  padding: 16px;
+}
+
+ion-grid {
+  width: 100%;
+}
+
+ion-row {
+  justify-content: center; /* Centraliza os cartões horizontalmente */
+}
+
+ion-col {
+  margin-top: 2%;
+  display: inline-flex;
+  justify-content: center; /* Centraliza os cartões dentro de cada coluna */
+}
+
+ion-card {
+  background-color: #f5f5f5;
+  margin-top: 10%;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border: 2px solid #e0e0e0;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  margin: 5px;
+}
+
+.card {
+  cursor: pointer;
+  margin: 2px;
+  width: 100%;
+  max-width: 300px; /* Limita a largura máxima dos cartões */
+}
+
+.card:hover {
+  transform: scale(1.08); /* Efeito de zoom ao passar o mouse */
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.7);
+}
+
+ion-card-header {
+  text-align: center;
+}
+
+ion-card-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: #333333;
+}
+
+ion-card-subtitle {
+  font-size: 14px;
+  color: #666666;
+}
+
+ion-card-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 16px;
+  color: #333333;
+  height: 60px;
+  padding: 0 16px;
+  text-align: center;
+}

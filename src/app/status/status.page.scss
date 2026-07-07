@@ -1,0 +1,95 @@
+ion-header {
+  --background: #1248a0;
+  color: white;
+}
+
+ion-title {
+  text-align: center;
+  font-size: 24px;
+}
+
+ion-card {
+  --background: #f7f9fc;
+  border-radius: 12px;
+  margin: 16px;
+  box-shadow: 0px 2px 12px rgba(0, 0, 0, 0.1);
+}
+
+ion-card-title {
+  color: #021d49;
+  font-weight: bold;
+  text-align: center;
+}
+
+ion-card-subtitle {
+  color: #737579;
+  text-align: center;
+}
+
+.content-wrapper {
+  padding: 16px;
+}
+
+.form-list {
+  margin-top: 20px;
+}
+
+.input-item {
+  --padding-start: 16px;
+  --inner-padding-end: 16px;
+  --background: #fff;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  box-shadow: 0px 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+.button-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.primary-button {
+  --background: #021d49;
+  color: #fff;
+  border-radius: 8px;
+}
+
+ion-select {
+  width: 100%;
+  color: #021d49;
+}
+
+/* Estilo para o alerta de confirmação */
+.confirmation-alert {
+  .alert-button-group {
+    justify-content: space-between; /* Separa os botões */
+    padding: 0 20px 20px 20px;
+    
+    button {
+      margin: 0 10px;
+      flex: 1;
+      border-radius: 8px !important;
+    }
+  }
+  
+  /* Estilo específico para o botão NÃO */
+  .cancel-button {
+    background-color: #f04141 !important; /* Vermelho */
+    color: white !important;
+    margin-right: 10px !important;
+  }
+  
+  /* Estilo específico para o botão SIM */
+  .confirm-button {
+    background-color: #10dc60 !important; /* Verde */
+    color: white !important;
+    margin-left: 10px !important;
+  }
+  
+  /* Espaçamento entre os botões */
+  .alert-button:first-child {
+    margin-right: 15px;
+  }
+}

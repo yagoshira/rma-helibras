@@ -1,0 +1,213 @@
+ion-header {
+  text-align: center;
+}
+
+ion-col {
+  cursor: pointer;
+}
+
+.header-title {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+td {
+  border: 1px solid #ddd;
+  padding: 6px !important; /* Reduzindo o padding para diminuir a altura */
+  height: 16px !important; /* Definindo uma altura fixa para as células */
+  line-height: 1 !important; /* Ajusta o espaçamento interno do texto */
+}
+
+
+.card-intro {
+  margin: 16px;
+  padding: 16px;
+  background-color: #f0f4f7;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.import-button {
+  position: relative;
+  top: 10px; 
+  right: 10px; 
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.header-row th {
+  background-color: #021d49;
+  color: white;
+  font-weight: bold;
+  padding: 10px;
+}
+
+th {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: left;
+}
+
+.hover-row {
+  transition: background-color 0.2s ease-in-out;
+}
+
+.hover-row:hover {
+  background-color: #f1f1f1;
+}
+
+.acoes {
+  display: flex;
+  justify-content: space-evenly;
+  gap: 4px;
+}
+
+.acoes ion-button {
+  --padding-start: 0;
+  --padding-end: 0;
+  // --min-width: 20px;
+  height: 16px;
+  width: 16px;
+}
+
+.timer {
+  font-family: monospace;
+  padding: 5px;
+  border-radius: 3px;
+  color: black; /* Texto em preto para melhor contraste */
+}
+
+.timer.green {
+  background-color: lightgreen; /* Verde claro */
+}
+
+.timer.yellow {
+  background-color: rgb(224, 224, 0); /* Amarelo */
+}
+
+.timer.red {
+  background-color: rgb(255, 96, 96); /* Vermelho */
+}
+
+.timer.grey {
+  background-color: rgb(153, 153, 153); /* Vermelho */
+}
+
+.grid-container {
+  display: flex;
+  flex-direction: column; /* Para empilhar os cards verticalmente */
+  gap: 16px; /* Espaço entre os cards */
+  padding: 16px; /* Espaçamento interno */
+}
+
+.card-linhas ion-card {
+  border: 2px;
+  font-size: large;
+  box-shadow: 1 1px 10px rgba(1, 1, 1, 0.1);
+  width: 285px; /* Define a largura desejada para os cards */
+  height: 80px; /* Define a altura desejada para os cards */
+  margin: 10px; /* Adiciona margem para espaçar os cards */
+  display: flex;
+  justify-content: center; /* Centraliza o conteúdo dentro dos cards */
+  align-items: center; /* Centraliza verticalmente o conteúdo dentro dos cards */
+}
+
+.card-linhas ion-card-content {
+  font-size: 1.2em; /* Define o tamanho da fonte do conteúdo dos cards */
+}
+
+.floating-menu {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: white; /* Define um fundo branco para o menu */
+  box-shadow: 0px -2px 8px rgba(0, 0, 0, 0.2); /* Adiciona uma sombra para destacar */
+  z-index: 1000; /* Certifique-se de que fique acima dos outros elementos */
+  padding: 10px 0;
+}
+
+.floating-menu ion-toolbar {
+  --background: var(--ion-color-light); /* Fundo claro */
+  --color: var(--ion-color-dark); /* Texto escuro */
+  color: var(--ion-color-dark); /* Garante que o texto esteja visível */
+}
+
+.floating-menu ion-button {
+  margin-right: 10%;
+  --background: transparent; /* Fundo transparente para botões */
+  --color: var(--ion-color-primary); /* Texto na cor primária */
+  font-weight: bold; /* Deixa os botões mais destacados */
+}
+
+.floating-menu ion-icon {
+  font-size: 20px;
+  margin-right: 15px; /* Espaço entre o ícone e o texto */
+}
+
+.conferencia-timer {
+  font-family: monospace;
+  font-size: 0.9rem;
+  color: #333;
+  background-color: #f0f0f0;
+  padding: 2px 6px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.aog-alert {
+  animation: blink-red 1s infinite;
+}
+
+@keyframes blink-red {
+  0% { background-color: inherit; }
+  50% { background-color: #ffcccc; } /* Vermelho claro */
+  100% { background-color: inherit; }
+}
+
+.piscar-vermelho {
+  animation: blink-vermelho 1s infinite;
+  border-radius: 8px;
+}
+
+@keyframes blink-vermelho {
+  0% { background-color: inherit; }
+  50% { background-color: #ffcccc; } /* Vermelho claro */
+  100% { background-color: inherit; }
+}
+
+.search-bar {
+  --background: #f0f0f0; /* fundo mais suave */
+  border-radius: 12px;
+  margin: 8px;
+  padding-left: 4px;
+}
+
+.search-icon {
+  font-size: 20px;
+  color: #444; /* cor da lupa */
+}
+
+.search-input {
+  --color: #222; /* cor do texto digitado */
+  --placeholder-color: #666; /* cor do placeholder */
+  font-size: 18px;
+}
+
+

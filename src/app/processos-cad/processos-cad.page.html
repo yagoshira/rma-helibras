@@ -1,0 +1,129 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="processos"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Cadastro de Processo</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <form #myForm="ngForm" class="form-container">
+    <ion-grid>
+      <ion-row>
+        <ion-col size="12">
+          <ion-item class="input-item" lines="full">
+            <ion-label position="stacked">Unidade *</ion-label>
+            <ion-select [(ngModel)]="local" name="local" placeholder="Selecione a Unidade" required #localField="ngModel">
+              <ion-select-option value="ITAJUBA">ITAJUBA</ion-select-option>
+              <ion-select-option value="SAO PAULO">SAO PAULO</ion-select-option>
+            </ion-select>
+          </ion-item>
+          <ion-note color="danger" *ngIf="localField.invalid && localField.touched" style="padding: 0 16px;">
+            A unidade é obrigatória
+          </ion-note>
+        </ion-col>
+
+        <!-- Seção informativa -->
+        <ion-col size="12">
+          <ion-text color="medium">
+            <p style="padding: 0 16px; font-size: 14px;">
+              Os campos abaixo são opcionais e podem ser preenchidos posteriormente.
+            </p>
+          </ion-text>
+        </ion-col>
+
+        <ion-col size="12">
+          <ion-item class="input-item" lines="full">
+            <ion-label position="stacked">N° RMA</ion-label>
+            <ion-input 
+              [(ngModel)]="numero_rma" 
+              name="numero_rma" 
+              placeholder="Digite o N° RMA" 
+              maxlength="9" 
+              type="text" 
+              inputmode="numeric" 
+              (keypress)="isNumberKey($event)">
+            </ion-input>
+            <ion-note color="danger" *ngIf="numero_rma && numero_rma.length !== 9">
+              O N° RMA deve conter 9 números.
+            </ion-note>
+          </ion-item>
+        </ion-col>
+
+        <!-- Os demais campos opcionais (mantenha como estão) -->
+        <ion-col size="12">
+          <ion-item class="input-item" lines="full">
+            <ion-label position="stacked">Linhas</ion-label>
+            <ion-input [(ngModel)]="linhas" name="linhas" placeholder="Quantidade de Linhas"></ion-input>
+          </ion-item>
+        </ion-col>
+        
+        <ion-col size="12">
+          <ion-item class="input-item" lines="full">
+            <ion-label position="stacked">Responsável</ion-label>
+            <ion-input [(ngModel)]="responsavel" name="responsavel" placeholder="Responsável"></ion-input>
+          </ion-item>
+        </ion-col>
+
+        <ion-col size="12">
+          <ion-item class="input-item" lines="full">
+            <ion-label position="stacked">ANV (Aeronave)</ion-label>
+            <ion-input [(ngModel)]="pn_fab" name="pn_fab" placeholder="ANV"></ion-input>
+          </ion-item>
+        </ion-col>
+        
+        <ion-col size="12">
+          <ion-item class="input-item" lines="full">
+            <ion-label position="stacked">Core ou Revisão</ion-label>
+            <ion-select [(ngModel)]="core_revisao" name="core_revisao" placeholder="Selecione a opção">
+              <ion-select-option value="CORE">CORE</ion-select-option>
+              <ion-select-option value="REVISAO">REVISAO</ion-select-option>
+            </ion-select>
+          </ion-item>
+        </ion-col>
+
+        <ion-col size="12">
+          <ion-item class="input-item" lines="full">
+            <ion-label position="stacked">Nota Fiscal</ion-label>
+            <ion-input [(ngModel)]="n_gmm" name="n_gmm" placeholder="N° GMM"></ion-input>
+          </ion-item>
+        </ion-col>
+
+        <ion-col size="12">
+          <ion-item class="input-item" lines="full">
+            <ion-label position="stacked">Ordem de Venda (OV)</ion-label>
+            <ion-input [(ngModel)]="ov" name="ov" placeholder="Ordem de Venda"></ion-input>
+          </ion-item>
+        </ion-col>
+
+        <ion-col size="12">
+          <ion-item class="input-item" lines="full">
+            <ion-label position="stacked">PN SAP</ion-label>
+            <ion-input [(ngModel)]="pn_sap" name="pn_sap" placeholder="PN SAP"></ion-input>
+          </ion-item>
+        </ion-col>
+
+        <ion-col size="12">
+          <ion-item class="input-item" lines="full">
+            <ion-label position="stacked">Serial</ion-label>
+            <ion-input [(ngModel)]="serial" name="serial" placeholder="Serial"></ion-input>
+          </ion-item>
+        </ion-col>
+
+        <ion-col size="12">
+          <ion-item class="input-item" lines="full">
+            <ion-label position="stacked">Observação</ion-label>
+            <ion-input [(ngModel)]="observacao" name="observacao" placeholder="Observação"></ion-input>
+          </ion-item>
+        </ion-col>
+
+        <ion-col size="12">
+          <ion-button class="submit-button" expand="block" (click)="save_data()" [disabled]="!local">
+            {{value_button}}
+          </ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </form>
+</ion-content>

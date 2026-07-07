@@ -1,0 +1,118 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-back-button slot="start"></ion-back-button>
+    <ion-title>RMA HELIBRAS</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div *ngIf="type=='new'">
+    <ion-card class="ion-no-margin">
+      <ion-card-header>
+        <ion-card-title>Usuário</ion-card-title>
+        <ion-card-subtitle>
+          Criar novo usuário
+        </ion-card-subtitle>
+      </ion-card-header>
+    </ion-card>
+
+    <ion-list lines="full">
+      <ion-item color="light">
+        <ion-label color="primary">Nome: </ion-label>
+        <ion-input [(ngModel)]="name"></ion-input>
+      </ion-item>
+      
+      <ion-item color="light">
+        <ion-label color="primary">Usuário: </ion-label>
+        <ion-input [(ngModel)]="username"></ion-input>
+      </ion-item>
+      
+      <ion-item color="light">
+        <ion-label color="primary">Senha: </ion-label>
+        <ion-input type="password" [(ngModel)]="password"></ion-input>
+      </ion-item>
+      
+      <ion-item color="light">
+        <ion-label color="primary">Cargo: </ion-label>
+        <ion-select [(ngModel)]="cargo" okText="Ok" cancelText="Cancelar">
+          <ion-select-option value="1">Conferente</ion-select-option>
+          <ion-select-option value="2">Gerente</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item color="light">
+        <ion-label>Faz Picking</ion-label>
+        <ion-checkbox [(ngModel)]="do_picking" (ionChange)="onTogglePicking()"></ion-checkbox>
+      </ion-item>
+
+      <!-- Novo campo: Importar Foto -->
+      <ion-item color="light">
+        <ion-label color="primary">Importar Foto:</ion-label>
+        <input type="file" (change)="onFileChange($event)" accept="image/*">
+      </ion-item>
+
+    </ion-list>
+
+    <div style="text-align: center;">
+      <ion-button [disabled]="!cargo || !password || !username || !name" (click)="addUser()">
+        Criar Usuário
+      </ion-button>
+    </div>
+  </div>
+
+  <div *ngIf="type=='edit'">
+    <ion-card class="ion-no-margin">
+      <ion-card-header>
+        <ion-card-title>Usuário</ion-card-title>
+        <ion-card-subtitle>
+          Editar Usuário
+        </ion-card-subtitle>
+      </ion-card-header>
+    </ion-card>
+
+    <ion-list lines="full">
+      <ion-item color="light">
+        <ion-label color="primary">Nome: </ion-label>
+        <ion-input [(ngModel)]="name"></ion-input>
+      </ion-item>
+      
+      <ion-item color="light">
+        <ion-label color="primary">Usuário: </ion-label>
+        <ion-input [(ngModel)]="username"></ion-input>
+      </ion-item>
+      
+      <ion-item color="light">
+        <ion-label color="primary">Senha: </ion-label>
+        <ion-input type="password" [(ngModel)]="password"></ion-input>
+      </ion-item>
+      
+      <ion-item color="light">
+        <ion-label color="primary">Cargo: </ion-label>
+        <ion-select [(ngModel)]="cargo" okText="Ok" cancelText="Cancelar">
+          <ion-select-option value="1">Conferente</ion-select-option>
+          <ion-select-option value="2">Gerente</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <!-- Novo campo: Faz Picking? -->
+      <ion-item color="light">
+        <ion-label>Faz Picking</ion-label>
+        <ion-checkbox [(ngModel)]="do_picking" (ionChange)="onTogglePicking()"></ion-checkbox>
+      </ion-item>
+      
+
+      <!-- Novo campo: Importar Foto -->
+      <ion-item color="light">
+        <ion-label color="primary">Importar Foto:</ion-label>
+        <input type="file" (change)="onFileChange($event)" accept="image/*">
+      </ion-item>
+
+    </ion-list>
+
+    <div style="text-align: center;">
+      <ion-button (click)="updateUser()">
+        Atualizar Usuário
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

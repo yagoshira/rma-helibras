@@ -1,0 +1,261 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button (click)="gotoProcessos()" fill="clear">
+        <ion-icon color="light" name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title class="header-title">Acompanhamento Picking Hora x Hora</ion-title>
+    <ion-buttons slot="end">
+      <ion-button  [disabled]="true" slot="end" size="large" (click)="solicitarSenha()">
+        <ion-icon name="trending-up-sharp"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <!-- Filtros no topo -->
+<div class="filters">
+  <div class="date-input">
+    <input type="date" [(ngModel)]="dataSelecionada" (change)="atualizarDados()">
+  </div>
+  <div class="unidade-filter">
+    <select [(ngModel)]="unidadeSelecionada" (change)="atualizarDados()">
+      <option value="">Todos</option>
+      <option value="ITAJUBA">MG</option>
+      <option value="SAO PAULO">SP</option>
+    </select>
+  </div>
+</div>
+
+
+ <!-- Tabelas de Resumo -->
+  <div class="resumo-tables">
+    <!-- Tabela VENDAS -->
+    <table class="resumo-table">
+      <thead>
+        <tr><th colspan="3">VENDAS</th></tr>
+        <tr>
+          <th>Programado</th>
+          <th>Realizado</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>{{ vendasProgramado }}</td>
+          <td>{{ vendasRealizado }}</td>
+          <td>{{ getPercentualVendas() }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Tabela MRO -->
+    <table class="resumo-table">
+      <thead>
+        <tr><th colspan="3">MRO</th></tr>
+        <tr>
+          <th>Programado</th>
+          <th>Realizado</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>{{ mroProgramado }}</td>
+          <td>{{ mroRealizado }}</td>
+          <td>{{ getPercentualMRO() }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Tabela OS -->
+    <table class="resumo-table">
+      <thead>
+        <tr><th colspan="3">OS</th></tr>
+        <tr>
+          <th>Programado</th>
+          <th>Realizado</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>{{ osProgramado }}</td>
+          <td>{{ osRealizado }}</td>
+          <td>{{ getPercentualOS() }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Tabela TOTAL -->
+    <table class="resumo-table">
+      <thead>
+        <tr><th colspan="3">TOTAL</th></tr>
+        <tr>
+          <th>Programado</th>
+          <th>Realizado</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>{{ totalProgramado }}</td>
+          <td>{{ totalRealizado }}</td>
+          <td>{{ getPercentualTotal() }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Tabelas Principais -->
+  <div class="tabelas-principais">
+    <!-- Programado -->
+    <div class="tabela-principal">
+      <h3><b>Programado</b></h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Tipo</th>
+            <th *ngFor="let horario of horariosFixos">{{ horario }}</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>VENDAS</td>
+            <td *ngFor="let horario of horariosFixos">{{ getProgramadoForHour(horario, 'VENDAS') }}</td>
+            <td>{{ vendasProgramado }}</td>
+          </tr>
+          <tr>
+            <td>MRO</td>
+            <td *ngFor="let horario of horariosFixos">{{ getProgramadoForHour(horario, 'MRO') }}</td>
+            <td>{{ mroProgramado }}</td>
+          </tr>
+          <tr>
+            <td>OS</td>
+            <td *ngFor="let horario of horariosFixos">{{ getProgramadoForHour(horario, 'OS') }}</td>
+            <td>{{ osProgramado }}</td>
+          </tr>
+          <tr class="total-row">
+            <td>Total</td>
+            <td *ngFor="let horario of horariosFixos">
+              {{ getProgramadoForHour(horario, 'VENDAS') + getProgramadoForHour(horario, 'MRO') + getProgramadoForHour(horario, 'OS') }}
+            </td>
+            <td>{{ totalProgramado }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Picking OK -->
+    <div class="tabela-principal">
+      <h3><b>Picking OK</b></h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Tipo</th>
+            <th *ngFor="let horario of horariosFixos">{{ horario }}</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>VENDAS</td>
+            <td *ngFor="let horario of horariosFixos">{{ getPickingOkForHour(horario, 'VENDAS') }}</td>
+            <td>{{ vendasRealizado }}</td>
+          </tr>
+          <tr>
+            <td>MRO</td>
+            <td *ngFor="let horario of horariosFixos">{{ getPickingOkForHour(horario, 'MRO') }}</td>
+            <td>{{ mroRealizado }}</td>
+          </tr>
+          <tr>
+            <td>OS</td>
+            <td *ngFor="let horario of horariosFixos">{{ getPickingOkForHour(horario, 'OS') }}</td>
+            <td>{{ osRealizado }}</td>
+          </tr>
+          <tr class="total-row">
+            <td>Total</td>
+            <td *ngFor="let horario of horariosFixos">
+              {{ getPickingOkForHour(horario, 'VENDAS') + getPickingOkForHour(horario, 'MRO') + getPickingOkForHour(horario, 'OS') }}
+            </td>
+            <td>{{ totalRealizado }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Faturado OK -->
+    <div class="tabela-principal">
+      <h3><b>Faturado OK</b></h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Tipo</th>
+            <th *ngFor="let horario of horariosFixos">{{ horario }}</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>VENDAS</td>
+            <td *ngFor="let horario of horariosFixos">{{ getFaturadoForHour(horario, 'VENDAS') }}</td>
+            <td>{{ faturadoVendas }}</td>
+          </tr>
+          <tr>
+            <td>MRO</td>
+            <td *ngFor="let horario of horariosFixos">{{ getFaturadoForHour(horario, 'MRO') }}</td>
+            <td>{{ faturadoMRO }}</td>
+          </tr>
+          <tr class="total-row">
+            <td>Total</td>
+            <td *ngFor="let horario of horariosFixos">
+              {{ getFaturadoForHour(horario, 'VENDAS') + getFaturadoForHour(horario, 'MRO') }}
+            </td>
+            <td>{{ faturadoVendas + faturadoMRO }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Concluídos -->
+    <div class="tabela-principal">
+      <h3><b>Concluídos</b></h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Tipo</th>
+            <th *ngFor="let horario of horariosFixos">{{ horario }}</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>VENDAS</td>
+            <td *ngFor="let horario of horariosFixos">{{ getConcluidosForHour(horario, 'VENDAS') }}</td>
+            <td>{{ vendasConcluidos }}</td>
+          </tr>
+          <tr>
+            <td>MRO</td>
+            <td *ngFor="let horario of horariosFixos">{{ getConcluidosForHour(horario, 'MRO') }}</td>
+            <td>{{ mroConcluidos }}</td>
+          </tr>
+          <tr>
+            <td>OS</td>
+            <td *ngFor="let horario of horariosFixos">{{ getConcluidosForHour(horario, 'OS') }}</td>
+            <td>{{ osConcluidos }}</td>
+          </tr>
+          <tr class="total-row">
+            <td>Total</td>
+            <td *ngFor="let horario of horariosFixos">
+              {{ getConcluidosForHour(horario, 'VENDAS') + getConcluidosForHour(horario, 'MRO') + getConcluidosForHour(horario, 'OS') }}
+            </td>
+            <td>{{ totalConcluidos }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,62 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button (click)="gotoProcessos()" fill="clear">
+        <ion-icon color="light" name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>RMA - HELIBRAS </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content color="light">
+  <div>
+    <ion-card class="ion-no-margin">
+      <ion-card-header>
+        <ion-card-title> RMA - {{data}}</ion-card-title>
+        <ion-card-subtitle>
+          Entre com os contatos que deseja informar os processos em andamento
+        </ion-card-subtitle>
+      </ion-card-header>
+      <ion-card-content>
+        <div>
+          <ion-item color="light">
+            <ion-label>Email:</ion-label>
+            <ion-input [(ngModel)]="insertEmail" placeholder="Insira o email" required style="width: 60%;"></ion-input>
+          
+            <div *ngIf="data === 0" style="width: 35%; margin-left: 10px;">
+              <ion-select [(ngModel)]="emailType" (ngModelChange)="onEmailTypeChange($event)" placeholder="Tipo">
+                <ion-select-option value="todos">Processos em Andamento</ion-select-option>
+
+              </ion-select>
+            </div>
+          </ion-item>          
+          <div class="sign-btn-wrap">
+            <ion-button expand="full" fill="solid" class="sign-btn" (click)="cadEmail()" [disabled]="!insertEmail">
+              Cadastrar
+            </ion-button>
+          </div>
+        </div>
+        <ion-row>
+          <ion-col>Lista de emails que serão notificados sobre o status deste processo</ion-col>
+        </ion-row>
+        <ion-list lines="full">
+          <ion-grid class="rows">
+            <ion-item *ngFor="let x of email">
+              <ion-button (click)="deleteEmail(x.id)" color="danger">
+                <ion-icon color="light" name="trash-outline"></ion-icon>
+              </ion-button>
+              <!-- <ion-label>{{x.id}}</ion-label> -->
+              <div>
+                <button>
+                  <!-- div para dar espaço -->
+                </button>
+              </div>
+              <ion-label>{{x.email}}</ion-label>
+            </ion-item>
+          </ion-grid>
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

@@ -1,0 +1,58 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-button (click)="gotoHome()" fill="clear" slot="start">
+      <ion-icon color="light" name="arrow-back-outline"></ion-icon>
+    </ion-button>
+    <ion-title>RMA HELIBRAS</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-card class="create-card">
+    <ion-card-header>
+      <ion-card-title>Usuários</ion-card-title>
+      <ion-card-subtitle>Edite usuários ou crie um novo</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      <div class="card-button-container">
+        <ion-button fill="outline" (click)="addUser()" class="create-button">
+          <ion-icon name="person-add-sharp"></ion-icon>
+        </ion-button>
+      </div>
+    </ion-card-content>
+  </ion-card>
+  
+
+  <ion-searchbar color="light" placeholder="Procurar" showcancelbutton="true" (ionChange)="filterList($event)"></ion-searchbar>
+
+  <div *ngIf="isLoading" class="loading-container">
+    <ion-spinner name="crescent" class="loading-spinner"></ion-spinner>
+    <p class="loading-message">Carregando...</p>
+  </div>
+
+  <ion-grid class="ion-overflow-scroll">
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr class="header-row">
+            <th>Nome</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="hover-row" *ngFor="let x of users">
+            <td>{{x.nome}}</td>
+            <td class="acoes">
+              <ion-button (click)="editUser(x)" fill="clear">
+                <ion-icon color="primary" name="pencil-outline"></ion-icon>
+              </ion-button>
+              <ion-button (click)="deleteUser(x)" color="danger" fill="clear">
+                <ion-icon color="danger" name="trash-outline"></ion-icon>
+              </ion-button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </ion-grid>
+</ion-content>

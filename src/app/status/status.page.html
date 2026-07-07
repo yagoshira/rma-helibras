@@ -1,0 +1,126 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title class="header-title">RMA - {{user.nome}}</ion-title>
+    <ion-buttons slot="start">
+      <ion-button (click)="gotoProcessos()" fill="clear">
+        <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="content-wrapper">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Status</ion-card-title>
+        <ion-card-subtitle>Alterar status do Processo</ion-card-subtitle>
+      </ion-card-header>
+    </ion-card>
+
+    <ion-list class="form-list">
+      
+      <!-- STATUS CONCLUIDO - BLOQUEADO -->
+      <div *ngIf="process?.status === 'CONCLUIDO'">
+        <ion-item class="input-item" color="light">
+          <ion-label style="text-align: center;">
+            O processo já foi concluído e não pode mais receber alterações.
+          </ion-label>
+        </ion-item>
+      </div>
+
+      <!-- STATUS PENDENTE -->
+      <div *ngIf="process?.status === 'PENDENTE DE RECEBIMENTO' || process?.status === 'PENDENTE' || process?.status === 'PENDENTE DE CHEGADA'">
+        <ion-item class="input-item" color="light">
+          <ion-label>Status:</ion-label>
+          <ion-select [(ngModel)]="status">
+            <ion-select-option value="ENTRADA">ENTRADA</ion-select-option>
+            <ion-select-option value="ATUALIZACAO">ATUALIZAÇÃO</ion-select-option>
+            <ion-select-option value="ERRO">ERRO</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </div>
+
+      <!-- STATUS ENTRADA -->
+      <div *ngIf="process?.status === 'AGUARDANDO QUALIDADE'">
+        <ion-item class="input-item" color="light">
+          <ion-label>Status:</ion-label>
+          <ion-select [(ngModel)]="status" (ionChange)="confirmSelection()">
+            <!-- QUALIDADE SÓ APARECE SE JÁ PASSOU POR ENTRADA -->
+            <ion-select-option  value="QUALIDADE">QUALIDADE</ion-select-option>
+            <ion-select-option value="ATUALIZACAO">ATUALIZAÇÃO</ion-select-option>
+            <ion-select-option value="ERRO">ERRO</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </div>
+
+            <!-- STATUS ATUALIZACAO -->
+      <div *ngIf="process?.status === 'PENDENTE DE EXPEDICAO'">
+        <ion-item class="input-item" color="light">
+          <ion-label>Status:</ion-label>
+          <ion-select [(ngModel)]="status" (ionChange)="confirmSelection()">
+            <ion-select-option value="EXPEDICAO">EXPEDICAO</ion-select-option>
+            <ion-select-option value="ATUALIZACAO">ATUALIZAÇÃO</ion-select-option>
+            <ion-select-option value="ERRO">ERRO</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </div>
+
+      <!-- STATUS ATUALIZACAO -->
+      <div *ngIf="process?.status === 'ATUALIZACAO'">
+        <ion-item class="input-item" color="light">
+          <ion-label>Status:</ion-label>
+          <ion-select [(ngModel)]="status" (ionChange)="confirmSelection()">
+            <ion-select-option  value="ENTRADA">ENTRADA</ion-select-option>
+            <ion-select-option  value="QUALIDADE">QUALIDADE</ion-select-option>
+            <ion-select-option value="EXPEDICAO">EXPEDICAO</ion-select-option>
+            <ion-select-option value="ERRO">ERRO</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </div>
+
+      <!-- STATUS ERRO -->
+      <div *ngIf="process?.status === 'ERRO'">
+        <ion-item class="input-item" color="light">
+          <ion-label>Status:</ion-label>
+          <ion-select [(ngModel)]="status" (ionChange)="confirmSelection()">
+            <ion-select-option  value="ENTRADA">ENTRADA</ion-select-option>
+            <ion-select-option  value="QUALIDADE">QUALIDADE</ion-select-option>
+            <ion-select-option value="EXPEDICAO">EXPEDICAO</ion-select-option>
+            <ion-select-option value="ATUALIZACAO">ATUALIZAÇÃO</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </div>
+
+      <!-- LOTE - Aparece apenas quando status selecionado é ENTRADA -->
+      <div *ngIf="status === 'ENTRADA'">
+        <ion-item class="input-item" color="light">
+          <ion-label>Lote:</ion-label>
+          <ion-input [(ngModel)]="lote"></ion-input>
+        </ion-item>
+      </div>
+
+            <!-- nota fiscal - Aparece apenas quando status selecionado é EXPEDICAO -->
+      <div *ngIf="status === 'EXPEDICAO'">
+        <ion-item class="input-item" color="light">
+          <ion-label>Nota Fiscal:</ion-label>
+          <ion-input [(ngModel)]="nota_fiscal"></ion-input>
+        </ion-item>
+      </div>
+
+      <!-- OBSERVAÇÃO -->
+      <div *ngIf="process?.status !== 'CONCLUIDO'">
+        <ion-item class="input-item" color="light">
+          <ion-label>Observação:</ion-label>
+          <ion-input [(ngModel)]="observation"></ion-input>
+        </ion-item>
+      </div>
+
+      <!-- BOTÃO ATUALIZAR -->
+      <div *ngIf="process?.status !== 'CONCLUIDO'" class="button-group">
+        <ion-button class="primary-button" expand="block" (click)="update()">Atualizar</ion-button>
+      </div>
+
+    </ion-list>
+  </div>
+</ion-content>

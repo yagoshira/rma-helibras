@@ -1,0 +1,22 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>RMA HELIBRAS</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <ion-row>
+    <ion-row class="card" (click)="goToLogin(x.unidade)" *ngFor="let x of sites">
+      <ion-card>
+        <ion-card-header>
+          <ion-card-subtitle>
+            <img src="{{x.src}}" />
+          </ion-card-subtitle>
+        </ion-card-header>
+        <ion-card-content>
+        </ion-card-content>
+      </ion-card>
+    </ion-row>
+  </ion-row>
+</ion-content>

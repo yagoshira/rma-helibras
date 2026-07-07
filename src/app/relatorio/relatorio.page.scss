@@ -1,0 +1,19 @@
+ion-content {
+  --padding-start: 0;
+  --padding-end: 0;
+  --padding-top: 0;
+  --padding-bottom: 0;
+
+  .iframe-wrapper {
+    width: 100%;
+    height: 100%;
+  }
+
+  iframe {
+    padding-top: 70px;
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block; /* evita espaço extra em alguns navegadores */
+  }
+}

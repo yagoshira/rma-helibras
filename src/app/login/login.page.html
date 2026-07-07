@@ -1,0 +1,54 @@
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large"></ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <!-- Container do logo com animação de subida -->
+  <div id="logo-container" class="fade-up">
+    <div>
+      <img src="https://cevalogsv.com/assets/img/helibras-rma.png" alt="Logo" id="logo" class="fade-in-delay">
+    </div>
+  </div>
+
+  <!-- Formulário de login, exibido após o logo -->
+  <div *ngIf="loginStep=='Login'" id="login-container" class="fade-in-delay">
+    <ion-item>
+      <ion-label position="floating">Usuário:</ion-label>
+      <ion-input type="text" [(ngModel)]="username" placeholder="Digite seu usuário" (keydown.enter)="login()"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label position="floating">Senha:</ion-label>
+      <ion-input type="password" [(ngModel)]="password" placeholder="Digite sua senha" (keydown.enter)="login()"></ion-input>
+    </ion-item>
+    <ion-button expand="block" color="primary" id="login-button" (click)="login()"
+      [disabled]="!username || !password">Acessar</ion-button>
+  </div>
+
+  <!-- Primeira senha -->
+  <div *ngIf="loginStep=='Password'" id="login-container" class="fade-in-delay">
+    <ion-item>
+      <ion-label position="floating">Primeiro acesso:</ion-label>
+      <ion-input [(ngModel)]="newPassword" type="text" placeholder="Digite sua nova senha!"> </ion-input>
+    </ion-item>
+    <ion-button expand="block" color="primary" id="login-button" (click)="updatePassword()"
+      [disabled]="!newPassword">Alterar Senha</ion-button>
+  </div>
+
+  <!-- Imagens de rodapé -->
+  <div class="footer-img fade-in-delay">
+    <ion-grid fixed="true">
+      <ion-row class="footer-img">
+        <ion-card>
+          <ion-footer>
+            <ion-row class="footer-row">
+              <ion-img src="https://cevalogsv.com/assets/img/ceva_logo.png" alt="CEVA"></ion-img>
+              <ion-img src="https://cevalogsv.com/assets/img/helibras.png" alt="MELI"></ion-img>
+            </ion-row>
+          </ion-footer>
+        </ion-card>
+      </ion-row>
+    </ion-grid>
+  </div>
+</ion-content>
